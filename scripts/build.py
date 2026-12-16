@@ -46,11 +46,8 @@ CONFIG = {
         ("Git", "GT", "#f05032"),
     ],
     # (repo, aciklama, etiketler, dil - GitHub dili bos ise bu yazilir)
-    "repos": [
-        ("Teras-Tag-Bot", "Sunucu etiketini taşıyan üyelere otomatik rol verir.", "Node.js / discord.js", "JavaScript"),
-        ("Fivem-discord-sunucu-botu", "FiveM sunucuları için Discord yönetim botu.", "FiveM / Bot", "JavaScript"),
-        ("Botclub-Botlist", "Discord botları için listeleme sitesi.", "Botlist / Web", "JavaScript"),
-    ],
+    # ornek: ("Repo-Adi", "Kisa aciklama.", "Etiket / Etiket", "JavaScript")
+    "repos": [],
     # (etiket, url, ikon)
     "nav": [
         ("GitHub", "https://github.com/Pandaxsr", "gh"),
@@ -507,10 +504,13 @@ def overview(t, stats, langs, days):
         yy = hy + 22 + i * 34
         b.append(txt(sx, yy, lab, 16, "m") + txt(W - PAD, yy, val, 22, "a" if accent else "", "end"))
     y = gy + 30
-    b.append(hline(y, t))
-    y += 52
-    b.append(heading(y, "Seçili projeler", "PROJE / DİL", t))
-    h = y + 22
+    if CONFIG["repos"]:  # proje yoksa baslik da gosterilmez
+        b.append(hline(y, t))
+        y += 52
+        b.append(heading(y, "Seçili projeler", "PROJE / DİL", t))
+        h = y + 22
+    else:
+        h = y
     title = (f"{CONFIG['display']} (@{CONFIG['user']}) · {CONFIG['role']} · "
              + " · ".join(m for m, _ in CONFIG["log"]) + " · Stats: "
              + ", ".join(f"{k} {v}" for k, v in stats.items()) + f" · {total_c} katkı")
