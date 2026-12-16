@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 106" width="320" height="106" role="img"><title>Takipçiler</title><style>
+text{font-family:JB,'JetBrains Mono',Consolas,'DejaVu Sans Mono','Courier New',monospace;font-weight:700;fill:#1f2328}
+.m{fill:#59636e}.a{fill:#1a7f37}
+.in{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{0%{opacity:0;transform:translateY(8px) scale(.6)}100%{opacity:1;transform:none}}
+.fd{animation:fd .9s ease-out both}@keyframes fd{0%{opacity:0}100%{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes grow{0%{transform:scaleY(0)}100%{transform:none}}
+.shine{animation:shine 3.2s infinite}@keyframes shine{0%,70%,100%{opacity:1}78%{opacity:.15}86%{opacity:1}}
+.glint{animation:glint 2.4s ease-in-out infinite}@keyframes glint{0%,100%{opacity:1}50%{opacity:.7}}
+.pick{transform-box:fill-box;transform-origin:left bottom;animation:pick 2.8s ease-in-out infinite}
+@keyframes pick{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width='320' height='106' fill='#ffffff'/><rect x="64.80" y="40.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="76.80" y="40.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="58.80" y="46.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="64.80" y="46.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="70.80" y="46.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="76.80" y="46.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="82.80" y="46.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="64.80" y="52.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="76.80" y="52.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="58.80" y="58.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="64.80" y="58.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="70.80" y="58.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="76.80" y="58.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="82.80" y="58.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="58.80" y="64.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="64.80" y="64.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="76.80" y="64.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><rect x="82.80" y="64.00" width="4.80" height="4.80" rx="1.00" fill="#1a7f37"/><text x="102.8" y="63" font-size="26.4" text-anchor="start">Takipçiler</text><rect x="0" y="104" width="320" height="1.5" fill="#d8dee4"/></svg>

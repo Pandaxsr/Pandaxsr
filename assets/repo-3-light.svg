@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 114" width="1280" height="114" role="img"><title>Botclub-Botlist · Discord botları için listeleme sitesi. JavaScript · Botlist / Web</title><style>
+text{font-family:JB,'JetBrains Mono',Consolas,'DejaVu Sans Mono','Courier New',monospace;font-weight:700;fill:#1f2328}
+.m{fill:#59636e}.a{fill:#1a7f37}
+.in{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{0%{opacity:0;transform:translateY(8px) scale(.6)}100%{opacity:1;transform:none}}
+.fd{animation:fd .9s ease-out both}@keyframes fd{0%{opacity:0}100%{opacity:1}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.9,.3,1) both}
+@keyframes grow{0%{transform:scaleY(0)}100%{transform:none}}
+.shine{animation:shine 3.2s infinite}@keyframes shine{0%,70%,100%{opacity:1}78%{opacity:.15}86%{opacity:1}}
+.glint{animation:glint 2.4s ease-in-out infinite}@keyframes glint{0%,100%{opacity:1}50%{opacity:.7}}
+.pick{transform-box:fill-box;transform-origin:left bottom;animation:pick 2.8s ease-in-out infinite}
+@keyframes pick{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.cur{animation:cur 1.1s steps(1) infinite}@keyframes cur{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width='1280' height='114' fill='#ffffff'/><rect x="36" y="112" width="1208" height="1.5" fill="#d8dee4"/><rect x="36.00" y="34.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="36.00" y="41.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="36.00" y="48.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="36.00" y="55.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="43.00" y="34.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="43.00" y="41.00" width="5.50" height="5.50" rx="1.00" fill="#eef1f4"/><rect x="43.00" y="48.00" width="5.50" height="5.50" rx="1.00" fill="#eef1f4"/><rect x="43.00" y="55.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="50.00" y="34.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="50.00" y="41.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="50.00" y="48.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><rect x="50.00" y="55.00" width="5.50" height="5.50" rx="1.00" fill="#1a7f37"/><g class="fd"><text x="76" y="52" font-size="28.8" text-anchor="start">Botclub-Botlist</text><text x="76" y="86" font-size="20.4" text-anchor="start" class="m">Discord botları için listeleme sitesi.</text></g><rect x="974.00" y="36.00" width="13.00" height="13.00" rx="7.00" fill="#2da44e"/><text x="994" y="50" font-size="21.6" text-anchor="start">JavaScript</text><text x="1164" y="84" font-size="18.0" text-anchor="end" class="m">Botlist / Web</text><path d="M1214 66 L1238 42 M1220 40 H1240 V60" stroke="#1a7f37" stroke-width="4" fill="none" stroke-linecap="square"/></svg>
