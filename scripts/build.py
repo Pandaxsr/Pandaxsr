@@ -27,8 +27,9 @@ CONFIG = {
     "stack_line": "JavaScript / Node.js / discord.js v14",
     "log": [  # (mesaj, sag etiket)
         ("Ben Pandaxsr. Kısaca Panda diyebilirsin.", "(HEAD -> panda)"),
+        ("NoteMyTree projemi geliştiriyorum.", "notemytree.com"),
+        ("MicBoard projemi geliştiriyorum.", "micboard.org"),
         ("Discord toplulukları için botlar yazıyorum.", "discord.js"),
-        ("Teras-Tag-Bot, sunucu etiketine göre rol verir.", "Teras-Tag-Bot"),
         ("FiveM sunucuları için Discord botları geliştirdim.", "FiveM"),
         ("Bambu yerim, kod yazarım, tekrar ederim.", "bamboo.js"),
     ],
@@ -108,13 +109,42 @@ def fetch_contributions(user):
     return days
 
 
+def scrape_repos(user):
+    """API limiti dolunca profil sayfasindan repo listesini okur (sayfa basina 30)."""
+    repos, page = [], 1
+    while True:
+        req = urllib.request.Request(f"https://github.com/{user}?tab=repositories&page={page}",
+                                     headers={"User-Agent": "profile-readme-builder"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            doc = r.read().decode()
+        blocks = doc.split('itemprop="name codeRepository"')[1:]
+        for blk in blocks:
+            blk = blk.split('itemtype="http://schema.org/Code"')[0]
+            name = re.search(r">\s*([^<\s]+)\s*</a>", blk).group(1)
+            lang = re.search(r'itemprop="programmingLanguage">([^<]+)<', blk)
+            star = re.search(r'/stargazers"[^>]*>.*?([\d,]+)\s*</a>', blk, re.S)
+            repos.append({"name": name, "fork": "Forked from" in blk,
+                          "language": lang.group(1) if lang else None,
+                          "stargazers_count": int(star.group(1).replace(",", "")) if star else 0,
+                          "languages_url": None})
+        if len(blocks) < 30:
+            return repos
+        page += 1
+
+
 def gather():
     u = CONFIG["user"]
-    repos = api(f"https://api.github.com/users/{u}/repos?per_page=100") or []
+    repos = api(f"https://api.github.com/users/{u}/repos?per_page=100")
+    if not repos:
+        print("bilgi: repo listesi profil sayfasindan okunuyor")
+        repos = scrape_repos(u)
     own = [r for r in repos if not r["fork"] and r["name"].lower() != u.lower()]
     langs = {}
     for r in own:
-        for k, v in (api(r["languages_url"]) or {}).items():
+        data = api(r["languages_url"]) if r["languages_url"] else None
+        if not data and r["language"]:  # bayt verisi yoksa ana dili say
+            data = {r["language"]: 1}
+        for k, v in (data or {}).items():
             langs[k] = langs.get(k, 0) + v
     count = lambda q: (api(f"https://api.github.com/search/{q}") or {}).get("total_count", 0)
     stats = {
