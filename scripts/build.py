@@ -71,6 +71,10 @@ THEMES = {
                   shades="#0d1117", gold="#d4a72c", gold_d="#9a6700"),
 }
 
+# Beyaz arka plan istenmedi: GitHub acik modda da koyu kartlar gosterilir.
+# Acik tema icin eski "light" paletini geri koymak istersen bu satiri sil.
+THEMES["light"] = THEMES["dark"]
+
 W = 1280
 TS = 1.2  # yazi boyutu carpani
 PAD = 36
@@ -119,10 +123,9 @@ def scrape_repos(user):
             doc = r.read().decode()
         blocks = doc.split('itemprop="name codeRepository"')[1:]
         for blk in blocks:
-            blk = blk.split('itemtype="http://schema.org/Code"')[0]
             name = re.search(r">\s*([^<\s]+)\s*</a>", blk).group(1)
             lang = re.search(r'itemprop="programmingLanguage">([^<]+)<', blk)
-            star = re.search(r'/stargazers"[^>]*>.*?([\d,]+)\s*</a>', blk, re.S)
+            star = re.search(r'/stargazers"[^>]*>\s*<svg.*?</svg>\s*([\d,]+)\s*</a>', blk, re.S)
             repos.append({"name": name, "fork": "Forked from" in blk,
                           "language": lang.group(1) if lang else None,
                           "stargazers_count": int(star.group(1).replace(",", "")) if star else 0,
@@ -562,9 +565,15 @@ def footer(t):
 
 
 # ---------------------------------------------------------------- readme
+def ver(file):
+    # GitHub gorselleri onbellekte tutar; icerik degisince adres de degissin
+    return hashlib.sha1((ASSETS / file).read_bytes()).hexdigest()[:8]
+
+
 def pic(name, alt, width="100%"):
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg">'
-            f'<img src="./assets/{name}-light.svg" align="middle" width="{width}" alt="{esc(alt)}"></picture>')
+    d, l = f"{name}-dark.svg", f"{name}-light.svg"
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{d}?v={ver(d)}">'
+            f'<img src="./assets/{l}?v={ver(l)}" align="middle" width="{width}" alt="{esc(alt)}"></picture>')
 
 
 def main():
