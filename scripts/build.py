@@ -135,7 +135,8 @@ def scrape_repos(user):
 def gather():
     u = CONFIG["user"]
     repos = api(f"https://api.github.com/users/{u}/repos?per_page=100")
-    if not repos:
+    scraped = not repos
+    if scraped:
         print("bilgi: repo listesi profil sayfasindan okunuyor")
         repos = scrape_repos(u)
     own = [r for r in repos if not r["fork"] and r["name"].lower() != u.lower()]
@@ -154,6 +155,14 @@ def gather():
         "Stars": sum(r["stargazers_count"] for r in own),
         "Repos": len(own),
     }
+    # Profil sayfasi yildiz sayisini her zaman gostermiyor: son dogru degeri sakla/kullan
+    last = ROOT / ".cache" / "last_stats.json"
+    if scraped and last.exists():
+        prev = json.loads(last.read_text(encoding="utf8"))
+        stats["Stars"] = max(stats["Stars"], prev.get("Stars", 0))
+    if stats["Stars"] or not scraped:
+        last.parent.mkdir(exist_ok=True)
+        last.write_text(json.dumps(stats), encoding="utf8")
     repo_lang = {r["name"]: r["language"] for r in repos}
     try:
         days = fetch_contributions(u)
